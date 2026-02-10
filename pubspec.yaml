@@ -24,7 +24,7 @@ dependencies:
   flutter_screenutil: ^5.9.3
   dio: ^5.9.0
   shared_preferences: ^2.5.3
-  #skeletonizer: ^2.1.2
+  skeletonizer: ^2.1.2
   image_picker: ^1.2.0
   animate_icons: ^2.0.0
   

@@ -1,5 +1,5 @@
 import 'dart:io';
-// import 'dart:math';
+import 'dart:math';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -12,7 +12,7 @@ import 'package:my_app/features/auth/widgets/custom_user_txt_field.dart';
 import 'package:my_app/shared/custom_button.dart';
 import 'package:my_app/shared/custom_snack.dart';
 import 'package:image_picker/image_picker.dart';
-//import 'package:skeletonizer/skeletonizer.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../shared/custom_text.dart';
 
 class ProfileView extends StatefulWidget {
@@ -143,9 +143,9 @@ class _ProfileViewState extends State<ProfileView> {
               padding: const EdgeInsets.symmetric(horizontal: 15),
               child: SingleChildScrollView(
                 clipBehavior: Clip.none,
-                child: Container(
-                  height: 20,
-                  color: Colors.grey.shade300,
+                child: Skeletonizer(
+                  enabled: userModel == null,
+                  containersColor: AppColors.primary.withOpacity(0.3),
                   child: Column(
                     children: [
                       Gap(10),
@@ -234,7 +234,7 @@ class _ProfileViewState extends State<ProfileView> {
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
-                                  children: const [
+                                  children: [
                                     CustomText(
                                       text: 'Upload',
                                       weight: FontWeight.w500,
@@ -264,7 +264,7 @@ class _ProfileViewState extends State<ProfileView> {
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
-                                  children: const [
+                                  children: [
                                     CustomText(
                                       text: 'Remove',
                                       weight: FontWeight.w500,

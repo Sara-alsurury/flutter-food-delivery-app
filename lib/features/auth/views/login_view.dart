@@ -20,7 +20,7 @@ class LoginView extends StatefulWidget {
 
 class _LoginViewState extends State<LoginView> {
   final formKey = GlobalKey<FormState>();
-  final emailController = TextEditingController(text: 'Sonic3@gmail.com');
+  final emailController = TextEditingController(text: 'sara11@gmail.com');
   final passController = TextEditingController(text: '123456789');
   bool isLoading = false;
   final authRepo = AuthRepo();

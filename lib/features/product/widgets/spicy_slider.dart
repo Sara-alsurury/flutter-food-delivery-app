@@ -25,7 +25,6 @@ class _SpicySliderState extends State<SpicySlider> {
         SizedBox(
           height: 200,
           width: double.infinity,
-          child: Image.network(widget.img),
         ),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 40.0),
