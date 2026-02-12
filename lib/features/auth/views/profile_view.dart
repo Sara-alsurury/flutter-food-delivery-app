@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'dart:math';
+//import 'dart:math';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -90,7 +90,7 @@ class _ProfileViewState extends State<ProfileView> {
       await authRepo.logout();
       await Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (c) => LoginView()),
+        MaterialPageRoute(builder: (c) => const LoginView()),
       );
       setState(() => isLoadingLogout = false);
     } catch (e) {
@@ -148,7 +148,7 @@ class _ProfileViewState extends State<ProfileView> {
                   containersColor: AppColors.primary.withOpacity(0.3),
                   child: Column(
                     children: [
-                      Gap(10),
+                      const Gap(10),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -162,8 +162,8 @@ class _ProfileViewState extends State<ProfileView> {
                               color: AppColors.primary,
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
+                          const Padding(
+                            padding: EdgeInsets.symmetric(
                               horizontal: 8,
                               vertical: 0,
                             ),
@@ -182,7 +182,7 @@ class _ProfileViewState extends State<ProfileView> {
                         child: Padding(
                           padding: const EdgeInsets.all(1),
                           child: Container(
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                               shape: BoxShape.circle,
                               color: Colors.white,
                             ),
@@ -211,24 +211,24 @@ class _ProfileViewState extends State<ProfileView> {
                                           fit: BoxFit.cover,
                                           errorBuilder:
                                               (context, err, builder) =>
-                                                  Icon(Icons.person),
+                                                  const Icon(Icons.person),
                                         )
-                                      : Icon(Icons.person),
+                                      : const Icon(Icons.person),
                             ),
                           ),
                         ),
                       ),
-                      Gap(10),
+                      const Gap(10),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           GestureDetector(
                             onTap: pickImage,
-                            child: Card(
+                            child: const Card(
                               elevation: 0.0,
-                              color: const Color.fromARGB(255, 6, 78, 13),
+                              color: Color.fromARGB(255, 6, 78, 13),
                               child: Padding(
-                                padding: const EdgeInsets.symmetric(
+                                padding: EdgeInsets.symmetric(
                                   horizontal: 30,
                                   vertical: 8,
                                 ),
@@ -254,11 +254,11 @@ class _ProfileViewState extends State<ProfileView> {
                           ),
                           GestureDetector(
                             onTap: pickImage,
-                            child: Card(
+                            child: const Card(
                               elevation: 0.0,
-                              color: const Color.fromARGB(255, 111, 2, 40),
+                              color: Color.fromARGB(255, 111, 2, 40),
                               child: Padding(
-                                padding: const EdgeInsets.symmetric(
+                                padding: EdgeInsets.symmetric(
                                   horizontal: 30,
                                   vertical: 8,
                                 ),
@@ -284,20 +284,20 @@ class _ProfileViewState extends State<ProfileView> {
                           ),
                         ],
                       ),
-                      Gap(20),
+                      const Gap(20),
 
                       /// Form
                       CustomUserTxtField(controller: _name, label: 'Name'),
-                      Gap(25),
+                      const Gap(25),
                       CustomUserTxtField(controller: _email, label: 'Email'),
-                      Gap(25),
+                      const Gap(25),
                       CustomUserTxtField(
                         controller: _address,
                         label: 'Address',
                       ),
-                      Gap(20),
-                      Divider(),
-                      Gap(10),
+                      const Gap(20),
+                      const Divider(),
+                      const Gap(10),
                       userModel?.visa == null
                           ? CustomUserTxtField(
                               controller: _visa,
@@ -305,7 +305,7 @@ class _ProfileViewState extends State<ProfileView> {
                               label: 'add VISA CARD',
                             )
                           : Container(
-                              padding: EdgeInsets.symmetric(
+                              padding: const EdgeInsets.symmetric(
                                 horizontal: 20,
                                 vertical: 15,
                               ),
@@ -327,12 +327,12 @@ class _ProfileViewState extends State<ProfileView> {
                                     width: 45,
                                     color: Colors.white,
                                   ),
-                                  Gap(20),
+                                  const Gap(20),
                                   Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      CustomText(
+                                      const CustomText(
                                         text: 'Debit Card',
                                         color: Colors.white,
                                         size: 14,
@@ -345,9 +345,9 @@ class _ProfileViewState extends State<ProfileView> {
                                       ),
                                     ],
                                   ),
-                                  Spacer(),
+                                  const Spacer(),
                                   Container(
-                                    padding: EdgeInsets.symmetric(
+                                    padding: const EdgeInsets.symmetric(
                                       horizontal: 10,
                                       vertical: 4,
                                     ),
@@ -362,15 +362,15 @@ class _ProfileViewState extends State<ProfileView> {
                                       weight: FontWeight.w500,
                                     ),
                                   ),
-                                  Gap(8),
-                                  Icon(
+                                  const Gap(8),
+                                  const Icon(
                                     CupertinoIcons.check_mark_circled_solid,
                                     color: Colors.white,
                                   ),
                                 ],
                               ),
                             ),
-                      Gap(5),
+                      const Gap(5),
                       SizedBox(
                         height: 70,
                         child: Row(
@@ -387,10 +387,10 @@ class _ProfileViewState extends State<ProfileView> {
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: isLoadingUpdate
-                                      ? CupertinoActivityIndicator(
+                                      ? const CupertinoActivityIndicator(
                                           color: Colors.white,
                                         )
-                                      : Center(
+                                      : const Center(
                                           child: CustomText(
                                             text: 'Edit Profile',
                                             weight: FontWeight.w600,
@@ -402,7 +402,7 @@ class _ProfileViewState extends State<ProfileView> {
                               ),
                             ),
 
-                            Gap(10),
+                            const Gap(10),
 
                             /// logout
                             Expanded(
@@ -434,7 +434,7 @@ class _ProfileViewState extends State<ProfileView> {
                           ],
                         ),
                       ),
-                      Gap(300),
+                      const Gap(300),
                     ],
                   ),
                 ),
@@ -449,12 +449,12 @@ class _ProfileViewState extends State<ProfileView> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Center(child: Text('Guest Mode')),
-            Gap(20),
+            const Center(child: Text('Guest Mode')),
+            const Gap(20),
             CustomButton(
               onTap: () => Navigator.pushReplacement(
                 context,
-                MaterialPageRoute(builder: (c) => LoginView()),
+                MaterialPageRoute(builder: (c) => const LoginView()),
               ),
               text: 'Go to Login',
             ),
@@ -462,6 +462,6 @@ class _ProfileViewState extends State<ProfileView> {
         ),
       );
     }
-    return SizedBox();
+    return const SizedBox();
   }
 }
